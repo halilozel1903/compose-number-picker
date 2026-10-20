@@ -57,6 +57,15 @@ class WheelGeometryTest {
     }
 
     @Test
+    fun itemsCutByTheEdgeAreInvisible() {
+        // Flat wheel of 5: the edge is 2.5 items from the center.
+        assertEquals(0f, WheelGeometry.transform(2.5f, 5, 0f).alpha, 0.0001f)
+        assertTrue(WheelGeometry.transform(2f, 5, 0f).alpha > 0.2f)
+        // Curved: the third item out sits past the edge and is hidden.
+        assertEquals(0f, WheelGeometry.transform(3f, 5, 0.8f).alpha, 0.0001f)
+    }
+
+    @Test
     fun distanceAtInvertsTransform() {
         for (c in listOf(0f, 0.4f, 0.8f, 1f)) {
             for (d in listOf(-2f, -0.5f, 0f, 1.3f, 2.2f)) {

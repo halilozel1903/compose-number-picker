@@ -245,7 +245,7 @@ public fun WheelPicker(
                                 translationY = t.offset * itemPx
                                 rotationX = t.rotationX
                                 alpha = t.alpha
-                                cameraDistance = 16f * density
+                                cameraDistance = 5f * density
                             },
                         contentAlignment = Alignment.Center,
                     ) {
