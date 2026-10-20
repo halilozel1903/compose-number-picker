@@ -13,7 +13,7 @@ Wheel pickers for Jetpack Compose on phone and Wear OS: number, time, date and c
 
 - **`WheelPicker`**: a generic wheel for any items. Flings decay and land exactly on an item, items sit on a 3D drum and fade toward the edges, the center item gets a band or lines, and an optional loop wraps the wheel around (59 → 00).
 - **Ready-made pickers**: `NumberPicker` (range and step), `TimePicker` (12 or 24 hour, minute steps, seconds), `DatePicker` (day, month and year in the user's order, the day always clamped to the month) and `DurationPicker` (hours, minutes, seconds with units).
-- **Haptics**: a clock tick for every item that reaches the center; Wear OS uses the system rotary tick.
+- **Haptics**: a clock tick for every item that reaches the center; on Wear OS a lighter segment tick suited to the crown.
 - **Accessibility**: each wheel is one TalkBack node that reads its name and selected item, moves with swipe up and down, and has "Next" and "Previous" actions. Arrow keys and D-pads work when the wheel has focus.
 - **Wear OS**: rotary crown and bezel input, focus that follows the wheel you touch (the focused band lights up), and layouts that keep the wheels inside a round screen.
 - **Pure logic in a JVM module**: index, loop, snapping, 3D geometry, stepped ranges, 12/24 hour conversions, calendar clamping and rotary step math live in `picker-core`, with unit tests.

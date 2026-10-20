@@ -1,13 +1,12 @@
 package io.github.halilozel1903.numberpicker.wear
 
-import android.os.Build
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -80,18 +79,11 @@ public object WearPickerDefaults {
 }
 
 /**
- * Haptics made for rotary input: the system's rotary scroll tick on Wear OS 5 (API 34) and newer, the clock tick
- * before. Through the view, so they follow the watch's touch feedback setting.
+ * Haptics made for rotary input: Compose's segment tick, which Wear OS plays as the light, frequent tick it uses for
+ * scrolling lists with the crown. It follows the watch's touch feedback setting.
  */
 @Composable
 public fun rememberRotaryHaptics(): PickerHaptics {
-    val view = LocalView.current
-    return remember(view) {
-        val constant = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            HapticFeedbackConstants.ROTARY_SCROLL_TICK
-        } else {
-            HapticFeedbackConstants.CLOCK_TICK
-        }
-        PickerHaptics { view.performHapticFeedback(constant) }
-    }
+    val haptics = LocalHapticFeedback.current
+    return remember(haptics) { PickerHaptics { haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick) } }
 }
