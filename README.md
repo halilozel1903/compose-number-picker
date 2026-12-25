@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/halilozel1903/compose-number-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/compose-number-picker/actions/workflows/ci.yml)
 [![JitPack](https://jitpack.io/v/halilozel1903/compose-number-picker.svg)](https://jitpack.io/#halilozel1903/compose-number-picker)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Wear OS](https://img.shields.io/badge/Wear%20OS-rotary%20input-34A853?logo=wearos&logoColor=white)](https://developer.android.com/training/wearables)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -51,11 +51,11 @@ Then add the module you need:
 ```kotlin
 dependencies {
     // Phone and tablet pickers (includes picker-core)
-    implementation("com.github.halilozel1903.compose-number-picker:picker:1.0.0")
+    implementation("com.github.halilozel1903.compose-number-picker:picker:1.1.0")
     // Wear OS pickers with rotary input (includes picker)
-    implementation("com.github.halilozel1903.compose-number-picker:picker-wear:1.0.0")
+    implementation("com.github.halilozel1903.compose-number-picker:picker-wear:1.1.0")
     // Only the platform independent math, for JVM code and tests
-    implementation("com.github.halilozel1903.compose-number-picker:picker-core:1.0.0")
+    implementation("com.github.halilozel1903.compose-number-picker:picker-core:1.1.0")
 }
 ```
 
@@ -199,6 +199,17 @@ Both open one screen from `adb shell am start -n <package>/.MainActivity --es sc
 ./gradlew :picker-core:test
 ./gradlew :picker:assembleRelease :picker-wear:assembleRelease :sample:assembleDebug :sample-wear:assembleDebug
 ```
+
+## Requirements
+
+- Android with `minSdk` 30 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
